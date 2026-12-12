@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Takara Market Trash Talk",
+  "version": "1.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "takara-trash-talk@local.dev"
+    }
+  },
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "host_permissions": [
+    "*://takara-cards.me/*",
+    "*://*.takara-cards.me/*",
+    "http://localhost/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://takara-cards.me/*",
+        "*://*.takara-cards.me/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ]
+}
+
