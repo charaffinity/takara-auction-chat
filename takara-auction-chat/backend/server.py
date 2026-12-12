@@ -18,6 +18,7 @@ room_activity: dict[str, float] = {}
 last_post_time: dict[str, float] = {}
 
 class ChatMessage(BaseModel):
+    id: str = Field(default="", max_length=40)
     user: str = Field(..., min_length=1, max_length=32)
     text: str = Field(..., min_length=1, max_length=160)
     type: str = Field(default="chat", pattern="^(chat|bluff|system)$")
